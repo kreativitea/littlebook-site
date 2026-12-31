@@ -306,12 +306,13 @@ const tell = (f) => {
     : f.at ? 'At home in ' + f.at + '.' : 'At home, wherever that turns out to be.';
   $('month').textContent = f.day ? on({ month: 'short' }).toUpperCase() : '';
   $('day').textContent = f.day ? f.day.getDate() : '?';
-  $('p1').textContent = one ? one[0] : '1';
+  $('p1').textContent = one ? one[0] : '';
   $('p2').textContent = two ? two[0] : '';
   hide('tag', !f.name);
   hide('ring', !f.day);
   hide('baby', !f.born);
-  hide('lamp2', !f.parents[1]);
+  // A parent on their own has one lamp. With no names yet there are two, left blank.
+  hide('lamp2', f.parents.length === 1);
   document.querySelectorAll('[data-home]').forEach((g) => g.toggleAttribute('hidden', g.dataset.home !== f.view));
 };
 
