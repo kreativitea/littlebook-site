@@ -52,6 +52,7 @@ h1{min-height:3.3em;display:grid;align-content:end}
 .act p{flex-basis:100%}
 .room g,.lines p,h1 span{transition:opacity .9s}
 [hidden]{display:none!important}
+.wait .play [data-from]{visibility:hidden}
 .pause{position:absolute;z-index:3;right:max(10px,3vw);bottom:calc(6.5% - 22px);width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--soft);display:none;place-items:center;cursor:pointer}
 .js .pause{display:grid}
 .pause:hover{color:var(--cream)}
@@ -148,7 +149,7 @@ addEventListener('DOMContentLoaded', () => {
 });
 }
 </script>
-<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js')</script>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js'); else document.documentElement.classList.add('wait')</script>
 </head>
 <body>
 <header><div class="wrap">
@@ -239,7 +240,8 @@ addEventListener('DOMContentLoaded', () => {
 <script>
 {
 // The story plays line by line, and each line brings its part of the room.
-// Hana's comes first. After that, every time through is a new made-up family.
+// Every time through is a new made-up family, and the first has everything filled in.
+// Hana's story in the page is for visitors without JavaScript.
 const $ = (id) => document.getElementById(id);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const homes = [
@@ -250,22 +252,24 @@ const homes = [
 const places = ['Canada', 'Australia', 'Scotland', 'Ireland', 'New Zealand'];
 // The same names and places for the Japanese page.
 const ja = { Japan: '日本', 'the United States': 'アメリカ', Canada: 'カナダ', Australia: 'オーストラリア', Scotland: 'スコットランド', Ireland: 'アイルランド', 'New Zealand': 'ニュージーランド',
-  Hana: 'はな', Yui: 'ゆい', Mei: 'めい', Aoi: 'あおい', Sakura: 'さくら', Rin: 'りん', Haru: 'はる', Ren: 'れん', Sora: 'そら', Yuto: 'ゆうと', Kai: 'かい', Riku: 'りく',
+  Yui: 'ゆい', Mei: 'めい', Aoi: 'あおい', Sakura: 'さくら', Rin: 'りん', Haru: 'はる', Ren: 'れん', Sora: 'そら', Yuto: 'ゆうと', Kai: 'かい', Riku: 'りく',
   Mika: 'みか', Ken: 'けん', Emi: 'えみ', Jun: 'じゅん', Yuki: 'ゆき', Leo: 'レオ', Aya: 'あや', Sho: 'しょう', Nao: 'なお', Ben: 'ベン',
   Ella: 'エラ', Maya: 'マヤ', Ruby: 'ルビー', Zoe: 'ゾーイ', Nora: 'ノラ', Lucia: 'ルシア', Theo: 'テオ', Eli: 'イーライ', Miles: 'マイルズ', Mateo: 'マテオ', Jack: 'ジャック',
   Ana: 'アナ', Luis: 'ルイス', Kate: 'ケイト', Sam: 'サム', Tess: 'テス', Omar: 'オマール', Amy: 'エイミー', Dev: 'デヴ', Rosa: 'ローザ', Joe: 'ジョー',
   Isla: 'アイラ', Freya: 'フレイヤ', Anya: 'アーニャ', Chloe: 'クロエ', Amara: 'アマラ', Finn: 'フィン', Arlo: 'アーロ', Hugo: 'ヒューゴ', Noah: 'ノア', Rafi: 'ラフィ',
   Isha: 'イーシャ', Tom: 'トム', Lena: 'レナ', Max: 'マックス', Zara: 'ザラ', Ian: 'イアン', Nina: 'ニーナ', Paul: 'ポール' };
 let last = '';
-let now = { name: 'Hana', sex: 'girl', day: new Date(2027, 1, 8), born: true, parents: ['Mika', 'Ken'], view: 'jp', at: 'Japan' };
 // As in setup, any answer can still be unknown. This goes through them all, shuffled.
-let deck = [];
+let deck = [], started = false;
 const unknown = () => {
   if (!deck.length) deck = ['name', 'sex', 'date', 'partner', 'home', 'all', ''].sort(() => Math.random() - .5);
+  // The second story is never the one with nothing filled in.
+  if (!started && deck.at(-1) === 'all') deck.unshift(deck.pop());
+  started = true;
   return deck.pop();
 };
-const family = () => {
-  const home = pick(homes), girl = Math.random() < .5, gap = unknown(), no = (k) => gap === k || gap === 'all';
+const family = (gap = unknown()) => {
+  const home = pick(homes), girl = Math.random() < .5, no = (k) => gap === k || gap === 'all';
   const name = pick((girl ? home.girls : home.boys).filter((n) => n !== last));
   last = name;
   return {
@@ -278,6 +282,7 @@ const family = () => {
     at: no('home') ? '' : home.at || pick(places),
   };
 };
+let now = family('');
 const tell = (f) => {
   now = f;
   const jp = document.documentElement.lang === 'ja';
@@ -315,6 +320,7 @@ const label = () => $('pause').setAttribute('aria-label', document.documentEleme
 const relang = () => { tell(now); label(); };
 addEventListener('lang', relang);
 relang();
+document.documentElement.classList.remove('wait');
 
 if (document.documentElement.classList.contains('js')) {
   const parts = [...$('story').querySelectorAll('[data-from]')];
