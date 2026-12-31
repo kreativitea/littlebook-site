@@ -287,7 +287,7 @@ const tell = (f) => {
   $('who').textContent = f.name ? f.name + '.' : 'a baby with no\u00a0name\u00a0yet.';
   $('whoJa').textContent = f.name ? ja[f.name] + 'の' : 'まだ名前のない\u200b子の';
   $('tagText').textContent = f.name && say(f.name);
-  $('l1').textContent = jp ? 'とびきり小さな' + { girl: '女の子', boy: '男の子', mystery: 'お楽しみ' }[f.sex] + '。' : 'A sweet little ' + f.sex + '.';
+  $('l1').textContent = jp ? { girl: '可愛い女の子', boy: '可愛い男の子', mystery: '素敵なお楽しみ' }[f.sex] + '。' : 'A sweet little ' + f.sex + '.';
   $('l2').textContent = jp
     ? 'この世界へ、' + (!f.day ? 'そのときが来たら。' : f.born ? date + 'にやってきました。' : '順調なら' + date + 'に。')
     : 'Into the world ' + (!f.day ? 'when the time is right.' : 'on ' + date + (f.born ? '.' : ', if all goes to plan.'));
