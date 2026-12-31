@@ -79,7 +79,7 @@ h1{min-height:3.3em;display:grid;align-content:end}
 
 .private{background:#34456B;text-align:center}
 .private .wrap{padding-block:clamp(56px,7vw,88px)}
-.private p{color:#DCE3F0;font-size:19px;margin-top:14px}
+.nb{display:inline-block}.private p{text-wrap:balance;color:#DCE3F0;font-size:19px;margin-top:14px}
 .me{background:#F6D9C6}
 .me .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,84px);align-items:center;max-width:1040px}
 .me svg{width:100%;max-width:440px;height:auto}
@@ -206,7 +206,8 @@ addEventListener('DOMContentLoaded', () => {
 
 <section class="private"><div class="wrap">
  <h2><span data-l="en">Some stories should stay in the family.</span><span data-l="ja">家族だけの、<wbr>ものがたり。</span></h2>
- <p><span data-l="en">No server, no account, no ads in your log.</span><span data-l="ja">サーバーなし、登録なし、記録に広告なし。</span> <a href="privacy/"><span data-l="en">Privacy policy</span><span data-l="ja">プライバシーポリシー</span></a></p>
+ <p><span data-l="en">No AI features, no server, no account, <span class="nb">no ads in your log.</span><br><span class="nb">Just you and your baby’s story.</span></span><span data-l="ja"><span class="nb">AI機能なし、サーバーなし、</span><span class="nb">登録なし、記録に広告なし。</span><br><span class="nb">あなたと赤ちゃんの物語だけ。</span></span></p>
+ <p><a href="privacy/"><span data-l="en">Privacy Policy</span><span data-l="ja">プライバシーポリシー</span></a></p>
 </div></section>
 
 <section class="day me"><div class="wrap">
