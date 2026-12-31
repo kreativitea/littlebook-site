@@ -87,15 +87,8 @@ h1{min-height:3.3em;display:grid;align-content:end}
 .links a{min-height:44px;display:flex;align-items:center;font-weight:700}
 .end{padding-top:clamp(60px,7vw,96px);text-align:center;background:var(--wall)}
 .end p{margin:12px 0 24px;color:var(--soft);font-size:19px}
+.end .addr{font-size:16px;margin:14px 0 0}
 .shelf{width:min(340px,72vw);margin:clamp(40px,5vw,64px) auto 0}
-.dev .wrap{max-width:640px;padding-block:clamp(40px,5vw,60px) 28px}
-.dev h2{font-size:28px;margin-bottom:14px}
-.dev dl{margin:0}
-.dev dl div{display:grid;grid-template-columns:minmax(84px,1fr) 2.4fr;gap:16px;align-items:center;min-height:52px;border-top:1px solid #F4EBDD26}
-.dev dl div:last-child{border-bottom:1px solid #F4EBDD26}
-.dev dt{color:var(--soft)}
-.dev dd{margin:0}
-.dev dd a{display:flex;align-items:center;min-height:44px}
 footer{color:var(--soft);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:6px 26px;padding-block:22px;align-items:center}
 footer a{min-height:44px;display:flex;align-items:center}
@@ -125,7 +118,7 @@ html[lang=ja] .rest{min-height:10.5em}
 .lang{font:inherit;font-size:16px;color:inherit;background:none;border:1px solid #F4EBDD66;border-radius:22px;padding:0 14px;min-height:44px;cursor:pointer;white-space:nowrap}
 .lang:hover{border-color:currentColor}
 .lang:empty{display:none}
-@media(max-width:480px){header nav{gap:16px}header nav a:first-child{display:none}}
+@media(max-width:560px){header nav{gap:16px}header nav a:not(:nth-child(2)){display:none}}
 </style>
 <script>
 {
@@ -156,7 +149,7 @@ addEventListener('DOMContentLoaded', () => {
 <body>
 <header><div class="wrap">
  <a class="logo" href="./"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><clipPath id="ls1"><rect x="8"  y="21" width="8.5" height="58" rx="2.8"/></clipPath><clipPath id="ls2"><rect x="23" y="45" width="8.5" height="34" rx="2.8"/></clipPath><clipPath id="ls3"><rect x="38" y="33" width="8.5" height="46" rx="2.8"/></clipPath><clipPath id="ls4"><rect x="53" y="33" width="8.5" height="46" rx="2.8"/></clipPath><clipPath id="ls5"><rect x="68" y="21" width="8.5" height="58" rx="2.8"/></clipPath></defs><rect width="100" height="100" fill="#1B2430"/><rect x="8" y="21" width="8.5" height="58" rx="2.8" fill="#5FD1C3"/><g clip-path="url(#ls1)" fill="#FFFFFF" fill-opacity="0.45"><rect x="8" y="26.5" width="8.5" height="2.2"/><rect x="8" y="71.3" width="8.5" height="2.2"/></g><rect x="23" y="45" width="8.5" height="34" rx="2.8" fill="#F28CB1"/><circle cx="27.25" cy="37" r="4.25" fill="#F28CB1"/><g clip-path="url(#ls2)" fill="#FFFFFF" fill-opacity="0.45"><rect x="23" y="50.5" width="8.5" height="2.2"/><rect x="23" y="71.3" width="8.5" height="2.2"/></g><rect x="38" y="33" width="8.5" height="46" rx="2.8" fill="#B4A8FF"/><rect x="35.3" y="45" width="13.9" height="5" rx="2.5" fill="#B4A8FF"/><g clip-path="url(#ls3)" fill="#FFFFFF" fill-opacity="0.45"><rect x="38" y="38.5" width="8.5" height="2.2"/><rect x="38" y="71.3" width="8.5" height="2.2"/></g><rect x="53" y="33" width="8.5" height="46" rx="2.8" fill="#5FD1C3"/><rect x="50.3" y="45" width="13.9" height="5" rx="2.5" fill="#5FD1C3"/><g clip-path="url(#ls4)" fill="#FFFFFF" fill-opacity="0.45"><rect x="53" y="38.5" width="8.5" height="2.2"/><rect x="53" y="71.3" width="8.5" height="2.2"/></g><rect x="68" y="21" width="8.5" height="58" rx="2.8" fill="#F28CB1"/><g clip-path="url(#ls5)" fill="#FFFFFF" fill-opacity="0.45"><rect x="68" y="26.5" width="8.5" height="2.2"/><rect x="68" y="71.3" width="8.5" height="2.2"/></g><circle cx="87.25" cy="74.75" r="4.25" fill="#B4A8FF"/></svg>littlebook</a>
- <nav aria-label="Pages"><a href="privacy/"><span data-l="en">Privacy</span><span data-l="ja">プライバシー</span></a><a href="support/"><span data-l="en">Support</span><span data-l="ja">サポート</span></a><button class="lang" type="button"></button></nav>
+ <nav aria-label="Pages"><a href="privacy/"><span data-l="en">Privacy</span><span data-l="ja">プライバシー</span></a><a href="support/"><span data-l="en">Support</span><span data-l="ja">サポート</span></a><a href="developer/"><span data-l="en">Developer</span><span data-l="ja">開発者</span></a><button class="lang" type="button"></button></nav>
 </div></header>
 
 <main>
@@ -231,20 +224,12 @@ addEventListener('DOMContentLoaded', () => {
  <h2><span data-l="en">Help write the next page.</span><span data-l="ja">次のページを、<wbr>いっしょに。</span></h2>
  <p><span data-l="en">littlebook isn’t on the App Store yet.</span><span data-l="ja">littlebookは、まだApp Storeにはありません。</span></p>
  <a class="btn" href="mailto:littlebook@omoto.dev?subject=Testing%20littlebook"><span data-l="en">Ask to test littlebook</span><span data-l="ja">テスト参加を申し込む</span></a>
+ <p class="addr">littlebook@omoto.dev</p>
  <svg class="shelf" viewBox="5 18 90 61" aria-hidden="true"><defs><clipPath id="bs1"><rect x="8"  y="21" width="8.5" height="58" rx="2.8"/></clipPath><clipPath id="bs2"><rect x="23" y="45" width="8.5" height="34" rx="2.8"/></clipPath><clipPath id="bs3"><rect x="38" y="33" width="8.5" height="46" rx="2.8"/></clipPath><clipPath id="bs4"><rect x="53" y="33" width="8.5" height="46" rx="2.8"/></clipPath><clipPath id="bs5"><rect x="68" y="21" width="8.5" height="58" rx="2.8"/></clipPath></defs><rect x="8" y="21" width="8.5" height="58" rx="2.8" fill="#5FD1C3"/><g clip-path="url(#bs1)" fill="#FFFFFF" fill-opacity="0.45"><rect x="8" y="26.5" width="8.5" height="2.2"/><rect x="8" y="71.3" width="8.5" height="2.2"/></g><rect x="23" y="45" width="8.5" height="34" rx="2.8" fill="#F28CB1"/><circle cx="27.25" cy="37" r="4.25" fill="#F28CB1"/><g clip-path="url(#bs2)" fill="#FFFFFF" fill-opacity="0.45"><rect x="23" y="50.5" width="8.5" height="2.2"/><rect x="23" y="71.3" width="8.5" height="2.2"/></g><rect x="38" y="33" width="8.5" height="46" rx="2.8" fill="#B4A8FF"/><rect x="35.3" y="45" width="13.9" height="5" rx="2.5" fill="#B4A8FF"/><g clip-path="url(#bs3)" fill="#FFFFFF" fill-opacity="0.45"><rect x="38" y="38.5" width="8.5" height="2.2"/><rect x="38" y="71.3" width="8.5" height="2.2"/></g><rect x="53" y="33" width="8.5" height="46" rx="2.8" fill="#5FD1C3"/><rect x="50.3" y="45" width="13.9" height="5" rx="2.5" fill="#5FD1C3"/><g clip-path="url(#bs4)" fill="#FFFFFF" fill-opacity="0.45"><rect x="53" y="38.5" width="8.5" height="2.2"/><rect x="53" y="71.3" width="8.5" height="2.2"/></g><rect x="68" y="21" width="8.5" height="58" rx="2.8" fill="#F28CB1"/><g clip-path="url(#bs5)" fill="#FFFFFF" fill-opacity="0.45"><rect x="68" y="26.5" width="8.5" height="2.2"/><rect x="68" y="71.3" width="8.5" height="2.2"/></g><circle cx="87.25" cy="74.75" r="4.25" fill="#B4A8FF"/></svg>
-</div></section>
-
-<section class="dev"><div class="wrap">
- <h2><span data-l="en">Developer</span><span data-l="ja">開発者</span></h2>
- <dl>
-  <div><dt><span data-l="en">Name</span><span data-l="ja">名前</span></dt><dd><span data-l="en">Michael Toshiro Omoto</span><span data-l="ja">大本マイケル敏郎</span></dd></div>
-  <div><dt><span data-l="en">Location</span><span data-l="ja">所在地</span></dt><dd><span data-l="en">Tokyo, Japan</span><span data-l="ja">東京</span></dd></div>
-  <div><dt><span data-l="en">Contact</span><span data-l="ja">連絡先</span></dt><dd><a href="mailto:littlebook@omoto.dev">littlebook@omoto.dev</a></dd></div>
- </dl>
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>littlebook</span><a href="privacy/"><span data-l="en">Privacy</span><span data-l="ja">プライバシー</span></a><a href="support/"><span data-l="en">Support</span><span data-l="ja">サポート</span></a></div></footer>
+<footer><div class="wrap"><span>littlebook</span><a href="privacy/"><span data-l="en">Privacy</span><span data-l="ja">プライバシー</span></a><a href="support/"><span data-l="en">Support</span><span data-l="ja">サポート</span></a><a href="developer/"><span data-l="en">Developer</span><span data-l="ja">開発者</span></a></div></footer>
 
 <script>
 {
