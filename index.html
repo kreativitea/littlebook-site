@@ -176,7 +176,7 @@ addEventListener('DOMContentLoaded', () => {
   </svg>
  <div class="text">
   <div class="lines">
-   <h1><span><span data-l="en">This is the<br>book of <span id="who" data-from="0">Hana.</span></span><span data-l="ja">これは、<br><span id="whoJa" data-from="0">はなの</span>本。</span></span></h1>
+   <h1><span><span data-l="en">This is the<br>book of <span id="who" data-from="0">Hana.</span></span><span data-l="ja">これは<span id="commaJa">、</span><br><span id="whoJa" data-from="0">はなの本。</span></span></span></h1>
    <div class="rest">
    <p data-from="1" id="l1">A sweet little girl.</p>
    <p data-from="2" id="l2">Into the world on February 8.</p>
@@ -285,7 +285,8 @@ const tell = (f) => {
   const hide = (id, h) => $(id).toggleAttribute('hidden', h);
   const date = f.day && on({ month: 'long', day: 'numeric' }), [one, two] = f.parents.map(say);
   $('who').textContent = f.name ? f.name + '.' : 'a baby with no\u00a0name\u00a0yet.';
-  $('whoJa').textContent = f.name ? ja[f.name] + 'の' : 'まだ名前のない\u200b子の';
+  $('whoJa').textContent = f.name ? ja[f.name] + 'の本。' : '物語の始まり。';
+  hide('commaJa', !f.name);
   $('tagText').textContent = f.name && say(f.name);
   $('l1').textContent = jp ? { girl: '可愛い女の子', boy: '可愛い男の子', mystery: '素敵なお楽しみ' }[f.sex] + '。' : 'A sweet little ' + f.sex + '.';
   $('l2').textContent = jp
