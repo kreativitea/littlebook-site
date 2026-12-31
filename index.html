@@ -182,7 +182,7 @@ addEventListener('DOMContentLoaded', () => {
    <p data-from="2" id="l2">Into the world on February 8.</p>
    <p data-from="3" id="l3">Loved from the start by Mika and Ken.</p>
    <p data-from="4" id="l4">At home in Japan.</p>
-   <p data-from="5"><span data-l="en">The rest is still being written.</span><span data-l="ja">続きは、これから書かれていきます。</span></p>
+   <p data-from="5"><span data-l="en">The rest is still being written.</span><span data-l="ja">物語がここから始まりました。</span></p>
    </div>
   </div>
   <div class="act"><p><span data-l="en">littlebook is a shared baby log for parents.</span><span data-l="ja">littlebookは、親のための共有できる育児記録アプリです。</span></p><a class="btn" href="#test"><span data-l="en">Ask to test it</span><span data-l="ja">テスト参加を申し込む</span></a></div>
@@ -289,10 +289,10 @@ const tell = (f) => {
   $('tagText').textContent = f.name && say(f.name);
   $('l1').textContent = jp ? { girl: '可愛い女の子', boy: '可愛い男の子', mystery: '素敵なお楽しみ' }[f.sex] + '。' : 'A sweet little ' + f.sex + '.';
   $('l2').textContent = jp
-    ? 'この世界へ、' + (!f.day ? 'そのときが来たら。' : f.born ? date + 'にやってきました。' : '順調なら' + date + 'に。')
+    ? (!f.day ? 'そのときが来たら、この世界へ。' : date + (f.born ? '、この世界へやってきました。' : '、順調ならこの世界へ。'))
     : 'Into the world ' + (!f.day ? 'when the time is right.' : 'on ' + date + (f.born ? '.' : ', if all goes to plan.'));
   $('l3').textContent = jp
-    ? 'はじめから、' + (one ? one + (two ? 'と' + two : '') : 'みんな') + 'に愛されて。'
+    ? (one ? one + (two ? 'と' + two : '') : 'みんな') + 'に愛されて。'
     : 'Loved from the start by ' + (f.parents.join(' and ') || 'everyone who can’t wait to say hello') + '.';
   $('l4').textContent = jp
     ? 'おうちは、' + (f.at ? say(f.at) : 'これから決まる場所') + '。'
