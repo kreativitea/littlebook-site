@@ -14,7 +14,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 s
 main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; overflow-wrap: break-word; }
 h1 { font-weight: 700; font-size: 2rem; line-height: 1.2; letter-spacing: -.015em; margin: 0 0 .5rem; }
 h2 { font-size: 1.15rem; margin: 2.2rem 0 .4rem; }
-p, ul { margin: .6rem 0; } ul { padding-left: 1.3rem; } li { margin: .35rem 0; }
+p, ul, ol { margin: .6rem 0; } ul, ol { padding-left: 1.3rem; } li { margin: .35rem 0; }
 .meta { color: var(--soft); font-size: .95rem; }
 a { color: var(--link); text-underline-offset: 3px; }
 section + section { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 2.5rem; }
@@ -82,8 +82,16 @@ addEventListener('lang', () => { const h = document.querySelector('section[lang=
 <h2>How do I fix or delete an entry?</h2>
 <p>Swipe it to the left on Today for Edit and Delete. You can undo a delete for 10 seconds.</p>
 
-<h2>How do I delete everything?</h2>
-<p>Account › Baby clears the baby’s log, for both parents and for good. To remove the copy in iCloud, open your iPhone’s Settings, tap your name, and find littlebook in your iCloud storage. The <a href="../privacy/">privacy policy</a> has the details.</p>
+<h2>How do I delete my account?</h2>
+<p>There’s no littlebook account to delete. Your log is only on your devices and in iCloud, and I never have a copy. To remove it:</p>
+<ol>
+<li>Delete littlebook from each of your devices.</li>
+<li>In your iPhone’s Settings, tap your name, find littlebook in your iCloud storage, and delete its data. This can’t be undone.</li>
+</ol>
+<p>If you share a log, your partner’s devices may still have a copy. Anything saved in Apple Health, such as blood pressure, stays there until you delete it in the Health app. The <a href="../privacy/">privacy policy</a> has the details.</p>
+
+<h2>How do I clear only the baby’s log?</h2>
+<p>Open Account › Baby and choose to clear the baby’s log. It’s cleared for both parents, and this can’t be undone. Your own logs stay.</p>
 
 <h2>Which devices does it work on?</h2>
 <p>iPhone and iPad with version 18 or later, and Apple Watch with watchOS 11 or later. There’s no Android version.</p>
@@ -111,8 +119,16 @@ addEventListener('lang', () => { const h = document.querySelector('section[lang=
 <h2>記録を直す・削除するには</h2>
 <p>「今日」の画面で記録を左にスワイプすると、編集と削除ができます。削除は10秒以内なら取り消せます。</p>
 
-<h2>すべて削除するには</h2>
-<p>「アカウント」›「赤ちゃん」から、赤ちゃんの記録をまとめて削除できます。ふたりの記録から消え、元に戻せません。iCloudの記録を削除するには、iPhoneの「設定」で自分の名前をタップし、iCloudストレージの中からlittlebookを探してください。詳しくは<a href="../privacy/#ja">プライバシーポリシー</a>をご覧ください。</p>
+<h2>アカウントを削除するには</h2>
+<p>littlebookには、削除が必要なアカウントはありません。記録はお使いのデバイスとiCloudにだけあり、開発者の手元にはありません。記録を削除するには:</p>
+<ol>
+<li>お使いのすべてのデバイスからlittlebookを削除します。</li>
+<li>iPhoneの「設定」で自分の名前をタップし、iCloudストレージの中からlittlebookを探して、データを削除します。元に戻すことはできません。</li>
+</ol>
+<p>記録を共有している場合、パートナーのデバイスにはコピーが残ることがあります。血圧など、ヘルスケアに保存されたデータは、ヘルスケアアプリで削除するまで残ります。詳しくは<a href="../privacy/#ja">プライバシーポリシー</a>をご覧ください。</p>
+
+<h2>赤ちゃんの記録だけを消すには</h2>
+<p>「アカウント」›「赤ちゃん」から、赤ちゃんの記録をまとめて消せます。ふたりの記録から消え、元に戻せません。ご自身の記録は残ります。</p>
 
 <h2>対応デバイス</h2>
 <p>iOS 18以降のiPhone、iPadOS 18以降のiPad、watchOS 11以降のApple Watchで使えます。Android版はありません。</p>
